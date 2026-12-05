@@ -45,7 +45,7 @@ The full demo report, including the "what gets made up" breakdown and examples, 
 ## Quick start
 
 ```bash
-git clone https://github.com/<you>/jsonld-bench && cd jsonld-bench
+git clone https://github.com/gizmojojojowojo/jsonld-bench && cd jsonld-bench
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 
