@@ -20,16 +20,24 @@ def cmd_fetch(args: argparse.Namespace) -> int:
     if args.only:
         wanted = set(_split(args.only) or [])
         specs = [s for s in specs if s.id in wanted]
+    width = max((len(s.id) for s in specs), default=10)
+    total = len(specs)
+    done = 0
+
+    def show(page_id: str, status: str) -> None:
+        nonlocal done
+        done += 1
+        print(f"[{done:>{len(str(total))}}/{total}] {page_id:<{width}}  {status}", flush=True)
+
     statuses = build_documents(
         specs,
         Path(args.pages_dir),
         raw_dir=Path(args.raw_dir) if args.raw_dir else None,
         force=args.force,
         delay_s=args.delay,
+        timeout=args.timeout,
+        on_status=show,
     )
-    width = max((len(i) for i, _ in statuses), default=10)
-    for page_id, status in statuses:
-        print(f"{page_id:<{width}}  {status}")
     ok = sum(1 for _, s in statuses if s in ("ok", "cached"))
     print(f"\n{ok}/{len(statuses)} pages ready in {args.pages_dir}")
     return 0
@@ -86,6 +94,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--only", help="comma-separated page ids")
     p.add_argument("--force", action="store_true", help="re-download pages that already exist")
     p.add_argument("--delay", type=float, default=1.0, help="seconds between downloads")
+    p.add_argument("--timeout", type=float, default=20.0, help="seconds to wait for each page")
     p.set_defaults(func=cmd_fetch)
 
     p = sub.add_parser("run", help="ask each model for JSON-LD for each page")

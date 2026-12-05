@@ -13,9 +13,7 @@
 pages:
   # ---------------------------------------------------------------- ecommerce
   # Brand / DTC stores
-  - {id: ec-yeti-rambler-20, vertical: ecommerce, category: product, url: "https://www.yeti.com/drinkware/tumblers/rambler-20oz.html"}
   - {id: ec-allbirds-tree-runner, vertical: ecommerce, category: product, url: "https://www.allbirds.com/products/mens-tree-runner"}
-  - {id: ec-allbirds-au-tree-runner, vertical: ecommerce, category: product, url: "https://allbirds.com.au/products/mens-tree-runner"}
   - {id: ec-anker-737-us, vertical: ecommerce, category: product, url: "https://www.anker.com/us/products/a1289"}
   - {id: ec-anker-737-nz, vertical: ecommerce, category: product, url: "https://www.anker.com/nz/products/a1289"}
   - {id: ec-quince-merino-socks, vertical: ecommerce, category: product, url: "https://quince.com/unisex/merino-ankle-socks-12-pack"}
@@ -23,29 +21,24 @@ pages:
   - {id: ec-aeropress-stagg-ekg, vertical: ecommerce, category: product, url: "https://aeropress.com/products/stagg-ekg-electric-kettle"}
   - {id: ec-sfmoma-stagg-ekg, vertical: ecommerce, category: product, url: "https://museumstore.sfmoma.org/products/stagg-ekg-electric-kettle-walnut"}
   - {id: ec-overthemoon-stagg-pro, vertical: ecommerce, category: product, url: "https://overthemoon.com/products/stagg-ekg-pro-electric-kettle-fellow-products"}
-  - {id: ec-finnish-stagg-pro, vertical: ecommerce, category: product, url: "https://www.finnishdesignshop.com/en-us/product/stagg-ekg-pro-electric-kettle-matte-white"}
-  - {id: ec-sportinglife-tree-runner, vertical: ecommerce, category: product, url: "https://www.sportinglife.ca/en-CA/shoes/men/casual-sneakers/mens-tree-runner-shoe-25886482.html"}
-  # Large retailers
-  - {id: ec-rei-yeti-rambler, vertical: ecommerce, category: product, url: "https://www.rei.com/product/127086"}
-  - {id: ec-rei-better-sweater, vertical: ecommerce, category: product, url: "https://www.rei.com/product/154144/patagonia-better-sweater-fleece-jacket-mens"}
-  - {id: ec-rei-better-sweater-outlet, vertical: ecommerce, category: product, url: "https://www.rei.com/product/C09305"}
-  - {id: ec-rei-lodge-skillet, vertical: ecommerce, category: product, url: "https://www.rei.com/product/714250/lodge-logic-cast-iron-skillet-12"}
-  - {id: ec-dicks-yeti-rambler, vertical: ecommerce, category: product, url: "https://www.dickssportinggoods.com/p/yeti-20-ozrambler-tumbler-with-magslider-lid-17yetarmblr20wmgsodr/17yetarmblr20wmgsodr"}
-  - {id: ec-dicks-better-sweater, vertical: ecommerce, category: product, url: "https://www.dickssportinggoods.com/p/patagonia-mens-better-sweater-fleece-jacket-19ptgmmbttrswtrjcapo/19ptgmmbttrswtrjcapo"}
-  - {id: ec-backcountry-better-sweater, vertical: ecommerce, category: product, url: "https://www.backcountry.com/patagonia-better-sweater-fleece-jacket-mens"}
-  - {id: ec-scheels-tree-runner, vertical: ecommerce, category: product, url: "https://www.scheels.com/p/mens-allbirds-tree-runner-shoes/19298-AB0044M"}
-  - {id: ec-scheels-bombas-socks, vertical: ecommerce, category: product, url: "https://www.scheels.com/p/adult-bombas-solid-double-stripe-merino-performance-ankle-running-socks/843629-142AD9-SO.html"}
-  - {id: ec-publiclands-bombas-socks, vertical: ecommerce, category: product, url: "https://www.publiclands.com/p/bombas-womens-merino-wool-sunset-stripe-ankle-socks-23obxamrnmrlsnstssoxa/23obxamrnmrlsnstssoxa"}
+  # Large retailers (most block scripted downloads; see the retired list at the end)
   - {id: ec-zola-brooklinen-sheets, vertical: ecommerce, category: product, url: "https://www.zola.com/shop/product/brooklinen_luxe_4pc_sheet_set_rose"}
   - {id: ec-surlatable-stagg-ekg, vertical: ecommerce, category: product, url: "https://www.surlatable.com/stagg-ekg-electric-pour-over-kettle/PRO-3840733.html"}
-  - {id: ec-ws-stagg-studio, vertical: ecommerce, category: product, url: "https://www.williams-sonoma.com/products/fellow-stagg-ekg-studio-electric-kettle/"}
-  - {id: ec-ace-stagg-ekg, vertical: ecommerce, category: product, url: "https://www.acehardware.com/departments/home-and-decor/small-appliances/coffee-and-tea-makers/6094581"}
-  - {id: ec-ace-lodge-skillet, vertical: ecommerce, category: product, url: "https://www.acehardware.com/p/6102982"}
   - {id: ec-target-lodge-skillet, vertical: ecommerce, category: product, url: "https://www.target.com/p/lodge-12-cast-iron-skillet/-/A-10291923"}
   - {id: ec-doitbest-lodge-deep, vertical: ecommerce, category: product, url: "https://doitbest.com/product/RP51ZE/lodge-12-in-deep-cast-iron-skillet-rp51ze"}
-  - {id: ec-tractorsupply-lodge-carbon, vertical: ecommerce, category: product, url: "https://www.tractorsupply.com/tsc/product/lodge-cast-iron-seasoned-carbon-steel-skillet-crs12"}
-  - {id: ec-heb-lodge-skillet, vertical: ecommerce, category: product, url: "https://heb.com/product-detail/lodge-cast-iron-skillet/638030"}
-  - {id: ec-bh-anker-737, vertical: ecommerce, category: product, url: "https://www.bhphotovideo.com/c/product/1766916-REG/anker_a1289011_737_power_bank_24_000mah.html"}
+
+  # Added 2026-12-05 to replace pages that blocked downloads
+  - {id: ec-allbirds-au-tree-runners, vertical: ecommerce, category: product, url: "https://www.allbirds.com.au/products/mens-tree-runners"}
+  - {id: ec-brooklinen-luxe-core, vertical: ecommerce, category: product, url: "https://brooklinen.com/collections/sheets/products/luxe-core-sheet-set"}
+  - {id: ec-stanley-quencher-40, vertical: ecommerce, category: product, url: "https://www.stanley1913.com/products/adventure-quencher-travel-tumbler-40-oz"}
+  - {id: ec-ridge-wallet-gunmetal, vertical: ecommerce, category: product, url: "https://ridge.com/collections/aluminum/products/aluminum-gunmetal"}
+  - {id: ec-lodge-everyday-pan, vertical: ecommerce, category: product, url: "https://www.lodgecastiron.com/products/chef-collection-everyday-pan"}
+  - {id: ec-scg-stagg-ekg, vertical: ecommerce, category: product, url: "https://www.seattlecoffeegear.com/products/fellow-stagg-ekg-variable-temp-kettle"}
+  - {id: ec-clive-stagg-pro, vertical: ecommerce, category: product, url: "https://clivecoffee.com/collections/fellow/products/fellow-stagg-ekg-pro-kettle"}
+  - {id: ec-equator-stagg-pro, vertical: ecommerce, category: product, url: "https://www.equatorcoffees.com/collections/brewers/products/fellow-stagg-ekg-electric-kettle"}
+  - {id: ec-lacabra-stagg-ekg, vertical: ecommerce, category: product, url: "https://us.lacabra.com/products/fellow-stagg-ekg"}
+  - {id: ec-zola-caraway-fry-pan, vertical: ecommerce, category: product, url: "https://www.zola.com/shop/product/carawayhome_nonstick_ceramic_fry_pan_cream"}
+  - {id: ec-zola-always-pan, vertical: ecommerce, category: product, url: "https://www.zola.com/shop/product/ourplace_always_pan_2_steam"}
 
   # ------------------------------------------------------------ home services
   # Plumbing (Denver)
@@ -56,10 +49,8 @@ pages:
   # HVAC (Phoenix)
   - {id: hs-onehour-phoenix, vertical: home_services, category: local_business, url: "https://www.onehourheatandair.com/areas-we-service/phoenix/"}
   - {id: hs-goettl-phoenix-ac, vertical: home_services, category: local_business, url: "https://www.goettl.com/location/phoenix/ac-repair"}
-  - {id: hs-serviceexperts-phoenix, vertical: home_services, category: local_business, url: "https://www.serviceexperts.com/phoenix-az/services/ac-services"}
   - {id: hs-accutemp-phoenix, vertical: home_services, category: local_business, url: "https://www.carrier.com/residential/en/us/dealers/az/phoenix/3231-e-washington-st-2899-loc/air-conditioner-repair-service"}
   # Roofing / garage doors
-  - {id: hs-btol-roofing-dallas, vertical: home_services, category: local_business, url: "https://btolroofing.com/dallas-tx/roof-replacement"}
   - {id: hs-universal-garage-slc, vertical: home_services, category: local_business, url: "https://www.ugdservices.com/"}
   # Electrical (Austin)
   - {id: hs-mrelectric-austin, vertical: home_services, category: local_business, url: "https://mrelectric.com/austin"}
@@ -80,3 +71,30 @@ pages:
   # Pool service (Scottsdale)
   - {id: hs-brilliant-pools, vertical: home_services, category: local_business, url: "http://www.brilliantpoolsaz.com/"}
   - {id: hs-marlin-pools, vertical: home_services, category: local_business, url: "https://marlinpoolsaz.com/weekly-pool-cleaning-service"}
+
+# ---------------------------------------------------------------- retired
+# Pages that could not be downloaded on the first full run (2026-12-05), kept here as a
+# record. Large retailers mostly refuse scripted requests (403) or never answer (timeout),
+# which is itself a finding: these pages can only be benchmarked with a real browser.
+#   ec-yeti-rambler-20               403                          https://www.yeti.com/drinkware/tumblers/rambler-20oz.html
+#   ec-allbirds-au-tree-runner       404 (moved; replaced below)  https://allbirds.com.au/products/mens-tree-runner
+#   ec-finnish-stagg-pro             403                          https://www.finnishdesignshop.com/en-us/product/stagg-ekg-pro-electric-kettle-matte-white
+#   ec-sportinglife-tree-runner      403                          https://www.sportinglife.ca/en-CA/shoes/men/casual-sneakers/mens-tree-runner-shoe-25886482.html
+#   ec-rei-yeti-rambler              timeout                      https://www.rei.com/product/127086
+#   ec-rei-better-sweater            timeout                      https://www.rei.com/product/154144/patagonia-better-sweater-fleece-jacket-mens
+#   ec-rei-better-sweater-outlet     timeout                      https://www.rei.com/product/C09305
+#   ec-rei-lodge-skillet             timeout                      https://www.rei.com/product/714250/lodge-logic-cast-iron-skillet-12
+#   ec-dicks-yeti-rambler            403                          https://www.dickssportinggoods.com/p/yeti-20-ozrambler-tumbler-with-magslider-lid-17yetarmblr20wmgsodr/17yetarmblr20wmgsodr
+#   ec-dicks-better-sweater          403                          https://www.dickssportinggoods.com/p/patagonia-mens-better-sweater-fleece-jacket-19ptgmmbttrswtrjcapo/19ptgmmbttrswtrjcapo
+#   ec-backcountry-better-sweater    JS-only page                 https://www.backcountry.com/patagonia-better-sweater-fleece-jacket-mens
+#   ec-scheels-tree-runner           404                          https://www.scheels.com/p/mens-allbirds-tree-runner-shoes/19298-AB0044M
+#   ec-scheels-bombas-socks          404                          https://www.scheels.com/p/adult-bombas-solid-double-stripe-merino-performance-ankle-running-socks/843629-142AD9-SO.html
+#   ec-publiclands-bombas-socks      403                          https://www.publiclands.com/p/bombas-womens-merino-wool-sunset-stripe-ankle-socks-23obxamrnmrlsnstssoxa/23obxamrnmrlsnstssoxa
+#   ec-ws-stagg-studio               403                          https://www.williams-sonoma.com/products/fellow-stagg-ekg-studio-electric-kettle/
+#   ec-ace-stagg-ekg                 403                          https://www.acehardware.com/departments/home-and-decor/small-appliances/coffee-and-tea-makers/6094581
+#   ec-ace-lodge-skillet             403                          https://www.acehardware.com/p/6102982
+#   ec-tractorsupply-lodge-carbon    timeout                      https://www.tractorsupply.com/tsc/product/lodge-cast-iron-seasoned-carbon-steel-skillet-crs12
+#   ec-heb-lodge-skillet             JS-only page                 https://heb.com/product-detail/lodge-cast-iron-skillet/638030
+#   ec-bh-anker-737                  403                          https://www.bhphotovideo.com/c/product/1766916-REG/anker_a1289011_737_power_bank_24_000mah.html
+#   hs-serviceexperts-phoenix        403                          https://www.serviceexperts.com/phoenix-az/services/ac-services
+#   hs-btol-roofing-dallas           503                          https://btolroofing.com/dallas-tx/roof-replacement
