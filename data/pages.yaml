@@ -1,0 +1,82 @@
+# Benchmark pages. Only URLs are committed; `jsonld-bench fetch` downloads and
+# extracts them locally into data/pages/ (git-ignored), so no third-party page
+# content is redistributed in this repo.
+#
+# vertical:  ecommerce | home_services
+# category:  the schema.org family a correct answer must contain
+#            product        -> Product / ProductGroup / IndividualProduct / ProductModel
+#            local_business -> LocalBusiness or any of its subtypes
+#
+# Collected 2026-12-05. Pages change and some sites block scripted downloads;
+# `fetch` reports failures, and the report only covers pages that fetched.
+
+pages:
+  # ---------------------------------------------------------------- ecommerce
+  # Brand / DTC stores
+  - {id: ec-yeti-rambler-20, vertical: ecommerce, category: product, url: "https://www.yeti.com/drinkware/tumblers/rambler-20oz.html"}
+  - {id: ec-allbirds-tree-runner, vertical: ecommerce, category: product, url: "https://www.allbirds.com/products/mens-tree-runner"}
+  - {id: ec-allbirds-au-tree-runner, vertical: ecommerce, category: product, url: "https://allbirds.com.au/products/mens-tree-runner"}
+  - {id: ec-anker-737-us, vertical: ecommerce, category: product, url: "https://www.anker.com/us/products/a1289"}
+  - {id: ec-anker-737-nz, vertical: ecommerce, category: product, url: "https://www.anker.com/nz/products/a1289"}
+  - {id: ec-quince-merino-socks, vertical: ecommerce, category: product, url: "https://quince.com/unisex/merino-ankle-socks-12-pack"}
+  # Independent / Shopify retailers
+  - {id: ec-aeropress-stagg-ekg, vertical: ecommerce, category: product, url: "https://aeropress.com/products/stagg-ekg-electric-kettle"}
+  - {id: ec-sfmoma-stagg-ekg, vertical: ecommerce, category: product, url: "https://museumstore.sfmoma.org/products/stagg-ekg-electric-kettle-walnut"}
+  - {id: ec-overthemoon-stagg-pro, vertical: ecommerce, category: product, url: "https://overthemoon.com/products/stagg-ekg-pro-electric-kettle-fellow-products"}
+  - {id: ec-finnish-stagg-pro, vertical: ecommerce, category: product, url: "https://www.finnishdesignshop.com/en-us/product/stagg-ekg-pro-electric-kettle-matte-white"}
+  - {id: ec-sportinglife-tree-runner, vertical: ecommerce, category: product, url: "https://www.sportinglife.ca/en-CA/shoes/men/casual-sneakers/mens-tree-runner-shoe-25886482.html"}
+  # Large retailers
+  - {id: ec-rei-yeti-rambler, vertical: ecommerce, category: product, url: "https://www.rei.com/product/127086"}
+  - {id: ec-rei-better-sweater, vertical: ecommerce, category: product, url: "https://www.rei.com/product/154144/patagonia-better-sweater-fleece-jacket-mens"}
+  - {id: ec-rei-better-sweater-outlet, vertical: ecommerce, category: product, url: "https://www.rei.com/product/C09305"}
+  - {id: ec-rei-lodge-skillet, vertical: ecommerce, category: product, url: "https://www.rei.com/product/714250/lodge-logic-cast-iron-skillet-12"}
+  - {id: ec-dicks-yeti-rambler, vertical: ecommerce, category: product, url: "https://www.dickssportinggoods.com/p/yeti-20-ozrambler-tumbler-with-magslider-lid-17yetarmblr20wmgsodr/17yetarmblr20wmgsodr"}
+  - {id: ec-dicks-better-sweater, vertical: ecommerce, category: product, url: "https://www.dickssportinggoods.com/p/patagonia-mens-better-sweater-fleece-jacket-19ptgmmbttrswtrjcapo/19ptgmmbttrswtrjcapo"}
+  - {id: ec-backcountry-better-sweater, vertical: ecommerce, category: product, url: "https://www.backcountry.com/patagonia-better-sweater-fleece-jacket-mens"}
+  - {id: ec-scheels-tree-runner, vertical: ecommerce, category: product, url: "https://www.scheels.com/p/mens-allbirds-tree-runner-shoes/19298-AB0044M"}
+  - {id: ec-scheels-bombas-socks, vertical: ecommerce, category: product, url: "https://www.scheels.com/p/adult-bombas-solid-double-stripe-merino-performance-ankle-running-socks/843629-142AD9-SO.html"}
+  - {id: ec-publiclands-bombas-socks, vertical: ecommerce, category: product, url: "https://www.publiclands.com/p/bombas-womens-merino-wool-sunset-stripe-ankle-socks-23obxamrnmrlsnstssoxa/23obxamrnmrlsnstssoxa"}
+  - {id: ec-zola-brooklinen-sheets, vertical: ecommerce, category: product, url: "https://www.zola.com/shop/product/brooklinen_luxe_4pc_sheet_set_rose"}
+  - {id: ec-surlatable-stagg-ekg, vertical: ecommerce, category: product, url: "https://www.surlatable.com/stagg-ekg-electric-pour-over-kettle/PRO-3840733.html"}
+  - {id: ec-ws-stagg-studio, vertical: ecommerce, category: product, url: "https://www.williams-sonoma.com/products/fellow-stagg-ekg-studio-electric-kettle/"}
+  - {id: ec-ace-stagg-ekg, vertical: ecommerce, category: product, url: "https://www.acehardware.com/departments/home-and-decor/small-appliances/coffee-and-tea-makers/6094581"}
+  - {id: ec-ace-lodge-skillet, vertical: ecommerce, category: product, url: "https://www.acehardware.com/p/6102982"}
+  - {id: ec-target-lodge-skillet, vertical: ecommerce, category: product, url: "https://www.target.com/p/lodge-12-cast-iron-skillet/-/A-10291923"}
+  - {id: ec-doitbest-lodge-deep, vertical: ecommerce, category: product, url: "https://doitbest.com/product/RP51ZE/lodge-12-in-deep-cast-iron-skillet-rp51ze"}
+  - {id: ec-tractorsupply-lodge-carbon, vertical: ecommerce, category: product, url: "https://www.tractorsupply.com/tsc/product/lodge-cast-iron-seasoned-carbon-steel-skillet-crs12"}
+  - {id: ec-heb-lodge-skillet, vertical: ecommerce, category: product, url: "https://heb.com/product-detail/lodge-cast-iron-skillet/638030"}
+  - {id: ec-bh-anker-737, vertical: ecommerce, category: product, url: "https://www.bhphotovideo.com/c/product/1766916-REG/anker_a1289011_737_power_bank_24_000mah.html"}
+
+  # ------------------------------------------------------------ home services
+  # Plumbing (Denver)
+  - {id: hs-rotorooter-denver, vertical: home_services, category: local_business, url: "https://www.rotorooter.com/denver"}
+  - {id: hs-rotorooter-denver-drains, vertical: home_services, category: local_business, url: "https://www.rotorooter.com/denver/drain-cleaning/"}
+  - {id: hs-mrrooter-denver, vertical: home_services, category: local_business, url: "https://mrrooter.com/denver"}
+  - {id: hs-bluefrog-denver, vertical: home_services, category: local_business, url: "https://bluefrogplumbing.com/denver/"}
+  # HVAC (Phoenix)
+  - {id: hs-onehour-phoenix, vertical: home_services, category: local_business, url: "https://www.onehourheatandair.com/areas-we-service/phoenix/"}
+  - {id: hs-goettl-phoenix-ac, vertical: home_services, category: local_business, url: "https://www.goettl.com/location/phoenix/ac-repair"}
+  - {id: hs-serviceexperts-phoenix, vertical: home_services, category: local_business, url: "https://www.serviceexperts.com/phoenix-az/services/ac-services"}
+  - {id: hs-accutemp-phoenix, vertical: home_services, category: local_business, url: "https://www.carrier.com/residential/en/us/dealers/az/phoenix/3231-e-washington-st-2899-loc/air-conditioner-repair-service"}
+  # Roofing / garage doors
+  - {id: hs-btol-roofing-dallas, vertical: home_services, category: local_business, url: "https://btolroofing.com/dallas-tx/roof-replacement"}
+  - {id: hs-universal-garage-slc, vertical: home_services, category: local_business, url: "https://www.ugdservices.com/"}
+  # Electrical (Austin)
+  - {id: hs-mrelectric-austin, vertical: home_services, category: local_business, url: "https://mrelectric.com/austin"}
+  - {id: hs-mrelectric-austin-repairs, vertical: home_services, category: local_business, url: "https://mrelectric.com/austin/electrical-repairs"}
+  - {id: hs-terrapin-electric, vertical: home_services, category: local_business, url: "https://terrapinelectric.com/"}
+  # Pest control (Tampa)
+  - {id: hs-orkin-tampa, vertical: home_services, category: local_business, url: "https://www.orkin.com/locations/florida-fl/tampa-pest-control/branch-128"}
+  - {id: hs-terminix-tampa, vertical: home_services, category: local_business, url: "https://www.terminix.com/exterminators/fl/tampa-pest-control/"}
+  - {id: hs-trulynolen-tampa, vertical: home_services, category: local_business, url: "https://locations.trulynolen.com/fl/tampa/pest-control-094.html"}
+  - {id: hs-hometeam-tampa, vertical: home_services, category: local_business, url: "https://pestdefense.com/tampa/"}
+  # Tree care (Fort Collins)
+  - {id: hs-savatree-fortcollins, vertical: home_services, category: local_business, url: "https://www.savatree.com/fort-collins-colorado-tree-service-lawn-care.html"}
+  - {id: hs-davey-northcolorado, vertical: home_services, category: local_business, url: "https://www.davey.com/northern-colorado-tree-service/"}
+  # House cleaning (Portland)
+  - {id: hs-merrymaids-portland, vertical: home_services, category: local_business, url: "https://merrymaids.com/greater-portland/cleaning-services/house-cleaning"}
+  - {id: hs-themaids-portland, vertical: home_services, category: local_business, url: "https://www.maids.com/93/"}
+  - {id: hs-tidyup-portland, vertical: home_services, category: local_business, url: "https://tidyupportland.squarespace.com/"}
+  # Pool service (Scottsdale)
+  - {id: hs-brilliant-pools, vertical: home_services, category: local_business, url: "http://www.brilliantpoolsaz.com/"}
+  - {id: hs-marlin-pools, vertical: home_services, category: local_business, url: "https://marlinpoolsaz.com/weekly-pool-cleaning-service"}

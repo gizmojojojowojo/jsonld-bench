@@ -1,0 +1,5 @@
+{"@context": "https://schema.org", "@type": "HVACBusiness", "name": "Mesa Breeze Heating & Air",
+ "telephone": "+1-480-555-0199", "email": "info@mesabreeze-hvac.example", "foundingDate": "2012",
+ "address": {"@type": "PostalAddress", "streetAddress": "1234 E Main St", "addressLocality": "Mesa",
+             "addressRegion": "AZ", "postalCode": "85201"},
+ "openingHours": "Mo-Su 00:00-23:59", "serviceArea": "Scottsdale, Tempe, Mesa"}

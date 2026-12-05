@@ -1,0 +1,4 @@
+{"@context": "https://schema.org", "@type": "Product", "name": "Trailhead 28L Daypack",
+ "brand": "Northpine Outfitters",
+ "offers": {"@type": "Offer", "price": "110.00", "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}

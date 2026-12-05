@@ -1,0 +1,50 @@
+# Models to benchmark. Prices are USD per million tokens and only feed the cost column;
+# check each provider's pricing page before publishing numbers. Model IDs change often:
+# confirm each one against the provider's model list.
+#
+# API keys come from environment variables (see .env.example). Set `enabled: false`
+# to skip a model by default; `jsonld-bench run --only-models name` still runs it.
+
+defaults:
+  temperature: 0
+  max_tokens: 2048
+
+models:
+  - name: claude-haiku-5-5
+    provider: anthropic
+    model: claude-haiku-5-5
+    api_key_env: ANTHROPIC_API_KEY
+    price_per_mtok: {input: 0.10, output: 0.50}
+
+  - name: gpt-6-luna
+    provider: openai_compat
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    model: gpt-6-luna               # confirm the exact ID in your OpenAI dashboard
+    max_tokens_param: max_completion_tokens
+    temperature: null               # some OpenAI models reject a temperature setting
+    price_per_mtok: {input: 0.10, output: 0.50}
+
+  - name: gemini-flash
+    provider: openai_compat
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    api_key_env: GEMINI_API_KEY
+    model: gemini-3.8-flash         # confirm the exact ID in Google AI Studio
+    price_per_mtok: null            # fill in from Google's pricing page to get a cost column
+
+  # A frontier model as a quality ceiling: run it with --only-models, it costs ~50x more.
+  - name: claude-opus-5-5
+    provider: anthropic
+    model: claude-opus-5-5
+    api_key_env: ANTHROPIC_API_KEY
+    enabled: false
+    price_per_mtok: null
+
+  # Free, local: needs `ollama serve` and `ollama pull <model>`.
+  - name: local-ollama
+    provider: openai_compat
+    base_url: http://localhost:11434/v1
+    api_key_env: null
+    model: llama3.2
+    enabled: false
+    price_per_mtok: {input: 0, output: 0}

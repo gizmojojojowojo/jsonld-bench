@@ -1,0 +1,53 @@
+# Run the real benchmark from the Actions tab (Actions → Benchmark → Run workflow).
+# Needs repository secrets for the providers you enable: ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY.
+# Fetched pages are not uploaded; only the report and scores are kept as an artifact.
+name: Benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "Comma-separated model names from config/models.yaml (blank = all enabled)"
+        required: false
+        default: ""
+      limit:
+        description: "Only the first N pages (blank = all)"
+        required: false
+        default: ""
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - uses: actions/cache@v4
+        with:
+          path: .cache/completions
+          key: completions-${{ github.run_id }}
+          restore-keys: completions-
+      - run: jsonld-bench fetch
+      - name: Run models
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MODELS: ${{ inputs.models }}   # passed via env, never interpolated into the script
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          args=()
+          if [ -n "$MODELS" ]; then args+=(--only-models "$MODELS"); fi
+          if [ -n "$LIMIT" ]; then args+=(--limit "$LIMIT"); fi
+          jsonld-bench run "${args[@]}"
+      - run: jsonld-bench report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: |
+            results/REPORT.md
+            results/summary.json
+            results/scores.jsonl

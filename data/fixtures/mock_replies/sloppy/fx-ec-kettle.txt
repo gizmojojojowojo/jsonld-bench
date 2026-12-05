@@ -1,0 +1,18 @@
+Here is the JSON-LD for the product page:
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Summit Pour-Over Kettle",
+  "image": "https://ridgeline-goods.example/img/summit-kettle-black.jpg",
+  "material": "Stainless steel",
+  "brand": {"@type": "Brand", "name": "Ridgeline"},
+  "sameAs": ["https://www.instagram.com/ridgelinegoods"],
+  "offers": {"@type": "Offer", "price": "139.00", "priceCurrency": "USD",
+             "availability": "https://schema.org/InStock"},
+  "aggregateRating": {"@type": "AggregateRating", "ratingValue": 4.6, "reviewCount": 2120}
+}
+```
+
+Let me know if you'd like me to add reviews.

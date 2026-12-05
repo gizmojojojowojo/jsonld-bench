@@ -1,0 +1,16 @@
+# Fictional pages (reserved .example domains, 555 phone numbers) used by the tests and the
+# offline demo. Each one targets a failure mode seen on real pages:
+#   fx-ec-kettle   - product page that already publishes JSON-LD (and has a decoy price in a script)
+#   fx-ec-daypack  - Canadian store using "$", on sale and sold out
+#   fx-hs-plumber  - local business with a full address and opening hours
+#   fx-hs-hvac     - service-area business with NO street address and 24/7 hours
+
+pages:
+  - {id: fx-ec-kettle, vertical: ecommerce, category: product,
+     url: "https://ridgeline-goods.example/products/summit-pour-over-kettle", html_file: html/fx-ec-kettle.html}
+  - {id: fx-ec-daypack, vertical: ecommerce, category: product,
+     url: "https://northpine-outfitters.example.ca/packs/trailhead-28", html_file: html/fx-ec-daypack.html}
+  - {id: fx-hs-plumber, vertical: home_services, category: local_business,
+     url: "https://copperline-plumbing.example/", html_file: html/fx-hs-plumber.html}
+  - {id: fx-hs-hvac, vertical: home_services, category: local_business,
+     url: "https://mesabreeze-hvac.example/ac-repair", html_file: html/fx-hs-hvac.html}

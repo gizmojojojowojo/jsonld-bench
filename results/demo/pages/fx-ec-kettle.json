@@ -1,0 +1,38 @@
+{
+  "url": "https://ridgeline-goods.example/products/summit-pour-over-kettle",
+  "title": "Summit Pour-Over Kettle 0.9 L | Ridgeline Goods",
+  "description": "A gooseneck electric kettle with variable temperature control for pour-over coffee.",
+  "text": "Ridgeline Goods\nKitchen\nCoffee\nSummit Pour-Over Kettle 0.9 L\nby Ridgeline\n$129.00\n★★★★★ 4.6 out of 5 (212 reviews)\nIn stock. Ships within 1-2 business days.\nAdd to cart\nDetails\nA gooseneck electric kettle with variable temperature control from 135°F to 212°F,\na 60-minute hold mode and a built-in brew timer. Matte black stainless steel body.\nCapacity: 0.9 liter\nPower: 1200 watts\nItem No. RG-KET-09\nFree shipping on orders over $75. © 2026 Ridgeline Goods.",
+  "text_truncated": false,
+  "images": [
+    "https://ridgeline-goods.example/img/summit-kettle-black.jpg",
+    "https://ridgeline-goods.example/img/summit-kettle-side.jpg"
+  ],
+  "reference_jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Summit Pour-Over Kettle 0.9 L",
+      "sku": "RG-KET-09",
+      "gtin13": "0812345678901",
+      "brand": {
+        "@type": "Brand",
+        "name": "Ridgeline"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "129.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.6",
+        "reviewCount": "212"
+      }
+    }
+  ],
+  "id": "fx-ec-kettle",
+  "vertical": "ecommerce",
+  "category": "product"
+}

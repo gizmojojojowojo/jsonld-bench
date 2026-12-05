@@ -1,0 +1,9 @@
+{"@context": "https://schema.org", "@type": "HVACBusiness", "name": "Mesa Breeze Heating & Air",
+ "url": "https://mesabreeze-hvac.example/ac-repair", "telephone": "+1-480-555-0199",
+ "description": "Locally owned HVAC company offering 24/7 AC repair, heat pump service and AC installation.",
+ "areaServed": [{"@type": "City", "name": "Scottsdale"}, {"@type": "City", "name": "Tempe"},
+                {"@type": "City", "name": "Mesa"}, {"@type": "City", "name": "Gilbert"},
+                {"@type": "City", "name": "Chandler"}],
+ "openingHoursSpecification": {"@type": "OpeningHoursSpecification",
+   "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+   "opens": "00:00", "closes": "23:59"}}

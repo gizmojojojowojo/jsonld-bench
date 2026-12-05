@@ -1,0 +1,16 @@
+# Offline demo: two canned "models" replay stored replies for the fictional fixture pages,
+# so the whole pipeline runs with no API keys and no network.
+#   careful - follows the prompt
+#   sloppy  - typical failure modes: invented coordinates, ratings, an address, a wrong price,
+#             a made-up type, code fences around the JSON
+
+models:
+  - name: demo-careful
+    provider: mock
+    responses_dir: data/fixtures/mock_replies/careful
+    price_per_mtok: {input: 0.10, output: 0.50}
+
+  - name: demo-sloppy
+    provider: mock
+    responses_dir: data/fixtures/mock_replies/sloppy
+    price_per_mtok: {input: 0.10, output: 0.50}

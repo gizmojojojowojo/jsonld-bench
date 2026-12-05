@@ -1,0 +1,15 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Trailhead 28L Daypack",
+  "image": "https://cdn.northpine-outfitters.example.ca/trailhead-28-moss.jpg",
+  "brand": {"@type": "Brand", "name": "Northpine Outfitters"},
+  "color": "Moss",
+  "material": "Recycled 420D nylon",
+  "offers": {
+    "@type": "Offer",
+    "price": 89.95,
+    "priceCurrency": "CAD",
+    "availability": "https://schema.org/OutOfStock"
+  }
+}

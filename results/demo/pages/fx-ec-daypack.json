@@ -1,0 +1,14 @@
+{
+  "url": "https://northpine-outfitters.example.ca/packs/trailhead-28",
+  "title": "Trailhead 28L Daypack – Northpine Outfitters",
+  "description": "",
+  "text": "Trailhead 28L Daypack\nNorthpine Outfitters\nWas $110.00 — Now $89.95\nColour: Moss\nSold out\n— Notify me when available\nFeatures\n28 litre main compartment with laptop sleeve\nRecycled 420D nylon shell\nWeight: 0.9 kg\nAll prices in Canadian dollars.",
+  "text_truncated": false,
+  "images": [
+    "https://cdn.northpine-outfitters.example.ca/trailhead-28-moss.jpg"
+  ],
+  "reference_jsonld": [],
+  "id": "fx-ec-daypack",
+  "vertical": "ecommerce",
+  "category": "product"
+}

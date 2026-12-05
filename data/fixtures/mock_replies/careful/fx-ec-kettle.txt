@@ -1,0 +1,17 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Summit Pour-Over Kettle 0.9 L",
+  "image": ["https://ridgeline-goods.example/img/summit-kettle-black.jpg"],
+  "description": "A gooseneck electric kettle with variable temperature control for pour-over coffee.",
+  "sku": "RG-KET-09",
+  "brand": {"@type": "Brand", "name": "Ridgeline"},
+  "offers": {
+    "@type": "Offer",
+    "url": "https://ridgeline-goods.example/products/summit-pour-over-kettle",
+    "price": "129.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  },
+  "aggregateRating": {"@type": "AggregateRating", "ratingValue": 4.6, "reviewCount": 212, "bestRating": 5}
+}

@@ -1,0 +1,14 @@
+{
+  "url": "https://copperline-plumbing.example/",
+  "title": "Copperline Plumbing & Drain | Plumber in Lakewood, CO",
+  "description": "Licensed plumbers serving Lakewood and west Denver. Drain cleaning, water heaters, repiping.",
+  "text": "Call us:\n(303) 555-0142\nCopperline Plumbing & Drain\nFamily-owned plumbers serving Lakewood, Golden, Wheat Ridge and west Denver since 2009.\nServices\nDrain cleaning and hydro jetting\nWater heater repair and installation\nTankless water heaters\nRepiping and leak detection\nVisit or call\n1450 Garrison St, Lakewood, CO 80215\nHours\nMonday – Friday: 7:00 AM – 6:00 PM\nSaturday: 8:00 AM – 2:00 PM\nSunday: Closed\nColorado master plumber license #MP-000000.",
+  "text_truncated": false,
+  "images": [
+    "https://copperline-plumbing.example/logo.png"
+  ],
+  "reference_jsonld": [],
+  "id": "fx-hs-plumber",
+  "vertical": "home_services",
+  "category": "local_business"
+}

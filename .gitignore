@@ -1,0 +1,17 @@
+# Fetched third-party pages stay local (not redistributed)
+data/pages/
+data/raw/
+
+# API response cache and run outputs (commit results/REPORT.md and summary.json if you want)
+.cache/
+results/runs/
+results/scores.jsonl
+results/demo/runs/
+
+.env
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
