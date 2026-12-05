@@ -31,7 +31,7 @@ def test_anthropic_request_and_parsing(monkeypatch):
     monkeypatch.setattr(providers.requests, "post", fake_post)
     out = AnthropicProvider("h", "claude-haiku-5-5").complete("sys", "user", page_id="p")
     assert seen["url"].endswith("/v1/messages") and seen["headers"]["x-api-key"] == "k"
-    assert seen["body"]["system"] == "sys" and seen["body"]["temperature"] == 0.0
+    assert seen["body"]["system"] == "sys" and "temperature" not in seen["body"]  # not sent unless configured
     assert out.text == '{"@type": "Product"}' and (out.input_tokens, out.output_tokens) == (120, 30)
 
 
@@ -76,3 +76,33 @@ def test_missing_key_is_a_clear_error(monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     with pytest.raises(ProviderError, match="ANTHROPIC_API_KEY"):
         AnthropicProvider("h", "m").complete("s", "u", page_id="p")
+
+
+def test_rejected_temperature_is_dropped_and_retried(monkeypatch):
+    bodies = []
+
+    def fake_post(url, headers, json, timeout):
+        bodies.append(dict(json))
+        if "temperature" in json:
+            return FakeResponse(400, {"error": {"message": "`temperature` is deprecated for this model."}})
+        return FakeResponse(200, {"content": [{"type": "text", "text": "{}"}], "usage": {}})
+
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "k")
+    monkeypatch.setattr(providers.requests, "post", fake_post)
+    provider = AnthropicProvider("h", "m", temperature=0)
+    assert provider.complete("s", "u", page_id="p").text == "{}"
+    assert provider.complete("s", "u", page_id="q").text == "{}"
+    assert ["temperature" in b for b in bodies] == [True, False, False]  # remembered after the first rejection
+
+
+def test_other_400s_are_not_retried(monkeypatch):
+    calls = []
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "k")
+    monkeypatch.setattr(
+        providers.requests,
+        "post",
+        lambda *a, **k: calls.append(1) or FakeResponse(400, {"error": "credit balance is too low"}),
+    )
+    with pytest.raises(ProviderError, match="credit balance"):
+        AnthropicProvider("h", "m", temperature=0).complete("s", "u", page_id="p")
+    assert len(calls) == 1
