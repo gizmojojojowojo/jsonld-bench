@@ -58,6 +58,21 @@ def _post_with_retries(url: str, headers: dict, body: dict, timeout: float, retr
     raise ProviderError("unreachable")
 
 
+def _post_dropping_unsupported_temperature(provider, url: str, headers: dict, body: dict) -> dict:
+    """Send the request; if the model rejects ``temperature``, resend without it and stop sending it.
+
+    Newer models fix their own sampling settings and answer 400 to any temperature value.
+    """
+    try:
+        return _post_with_retries(url, headers, body, provider.timeout)
+    except ProviderError as exc:
+        if "temperature" not in body or not str(exc).startswith("400") or "temperature" not in str(exc):
+            raise
+    provider.temperature = None
+    body = {k: v for k, v in body.items() if k != "temperature"}
+    return _post_with_retries(url, headers, body, provider.timeout)
+
+
 def _api_key(env_name: str | None) -> str | None:
     if not env_name:
         return None
@@ -76,7 +91,7 @@ class AnthropicProvider:
         api_key_env: str = "ANTHROPIC_API_KEY",
         base_url: str = "https://api.anthropic.com",
         max_tokens: int = 2048,
-        temperature: float | None = 0.0,
+        temperature: float | None = None,
         timeout: float = 120.0,
         **_: object,
     ):
@@ -99,7 +114,7 @@ class AnthropicProvider:
             "content-type": "application/json",
         }
         start = time.perf_counter()
-        data = _post_with_retries(f"{self.base_url}/v1/messages", headers, body, self.timeout)
+        data = _post_dropping_unsupported_temperature(self, f"{self.base_url}/v1/messages", headers, body)
         latency = time.perf_counter() - start
         text = "".join(block.get("text", "") for block in data.get("content", []) if block.get("type") == "text")
         usage = data.get("usage", {})
@@ -116,7 +131,7 @@ class OpenAICompatProvider:
         api_key_env: str | None = "OPENAI_API_KEY",
         max_tokens: int = 2048,
         max_tokens_param: str = "max_tokens",
-        temperature: float | None = 0.0,
+        temperature: float | None = None,
         timeout: float = 120.0,
         **_: object,
     ):
@@ -138,7 +153,7 @@ class OpenAICompatProvider:
         if key:
             headers["authorization"] = f"Bearer {key}"
         start = time.perf_counter()
-        data = _post_with_retries(f"{self.base_url}/chat/completions", headers, body, self.timeout)
+        data = _post_dropping_unsupported_temperature(self, f"{self.base_url}/chat/completions", headers, body)
         latency = time.perf_counter() - start
         choices = data.get("choices") or [{}]
         text = (choices[0].get("message") or {}).get("content") or ""

@@ -5,8 +5,10 @@
 # API keys come from environment variables (see .env.example). Set `enabled: false`
 # to skip a model by default; `jsonld-bench run --only-models name` still runs it.
 
+# No temperature by default: current Claude models (and some OpenAI ones) reject it.
+# Set `temperature: 0` on a model that accepts it; if a model rejects it anyway, the
+# harness drops the setting and retries automatically.
 defaults:
-  temperature: 0
   max_tokens: 2048
 
 models:
@@ -22,7 +24,6 @@ models:
     api_key_env: OPENAI_API_KEY
     model: gpt-6-luna               # confirm the exact ID in your OpenAI dashboard
     max_tokens_param: max_completion_tokens
-    temperature: null               # some OpenAI models reject a temperature setting
     price_per_mtok: {input: 0.10, output: 0.50}
 
   - name: gemini-flash
@@ -30,6 +31,7 @@ models:
     base_url: https://generativelanguage.googleapis.com/v1beta/openai
     api_key_env: GEMINI_API_KEY
     model: gemini-3.8-flash         # confirm the exact ID in Google AI Studio
+    temperature: 0
     price_per_mtok: null            # fill in from Google's pricing page to get a cost column
 
   # A frontier model as a quality ceiling: run it with --only-models, it costs ~50x more.
@@ -46,5 +48,6 @@ models:
     base_url: http://localhost:11434/v1
     api_key_env: null
     model: llama3.2
+    temperature: 0
     enabled: false
     price_per_mtok: {input: 0, output: 0}

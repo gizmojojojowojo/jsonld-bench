@@ -19,7 +19,7 @@ coordinates and review counts."*
 
 ```mermaid
 flowchart LR
-    A[pages.yaml<br/>44 URLs] -->|fetch| B[extract<br/>visible text, images<br/>site's own JSON-LD set aside]
+    A[pages.yaml<br/>43 URLs] -->|fetch| B[extract<br/>visible text, images<br/>site's own JSON-LD set aside]
     B -->|same prompt| C{models<br/>Claude · GPT · Gemini · local}
     C -->|cached replies| D[parse]
     D --> E[validity<br/>schema.org vocab]
@@ -59,7 +59,7 @@ Real run:
 cp .env.example .env            # add the keys for the providers you want
 set -a; source .env; set +a
 
-jsonld-bench fetch                         # download + extract the 44 pages into data/pages/ (shows progress)
+jsonld-bench fetch                         # download + extract the 43 pages into data/pages/ (shows progress)
 jsonld-bench run --limit 5                 # cheap smoke test on 5 pages
 jsonld-bench run                           # all pages, all enabled models
 jsonld-bench report                        # writes results/REPORT.md, summary.json, scores.jsonl
@@ -70,16 +70,16 @@ Every completion is cached in `.cache/completions/`, keyed on model, prompt vers
 benchmark from GitHub's Actions tab (`.github/workflows/bench.yml`) with your keys stored as repository secrets.
 
 **Cost:** a page is roughly 3–4k input tokens and well under 1k output tokens. With small models at about
-$0.10 / $0.50 per million tokens, a full 44-page run costs a few cents per model. Frontier models cost
+$0.10 / $0.50 per million tokens, a full 43-page run costs a few cents per model. Frontier models cost
 roughly 50x more, so they're `enabled: false` by default; run them with `--only-models`.
 
 ## The dataset
 
-[`data/pages.yaml`](data/pages.yaml) has 44 pages, chosen to cover the cases where markup typically goes wrong:
+[`data/pages.yaml`](data/pages.yaml) has 43 pages, chosen to cover the cases where markup typically goes wrong:
 
 | Vertical | Pages | What makes them hard |
 |---|---|---|
-| Ecommerce | 22 | Sale vs. regular prices, price ranges, sold-out variants, non-US stores that also use "$" (`/nz/`, `.com.au`), the same kettle sold by six different shops |
+| Ecommerce | 21 | Sale vs. regular prices, price ranges, sold-out variants, non-US stores that also use "$" (`/nz/`), the same kettle sold by six different shops |
 | Home services | 22 | Franchise location pages, service-area businesses with no street address, "24/7" hours, phone numbers scattered across the page, review widgets |
 
 Only URLs are committed. `fetch` downloads pages to `data/pages/` (git-ignored), so no third-party content is
@@ -151,7 +151,7 @@ for a person to read.
   get caught. The demo includes exactly this case.
 - **Rendered pages.** `fetch` reads server HTML. Pages that build their content with JavaScript extract little
   text and are reported as failed, not scored. A Playwright-based fetcher would fix this (see roadmap).
-- **One sample, temperature 0.** No variance estimate yet. Run it several times before claiming small differences.
+- **One sample per page.** No variance estimate yet. Current Claude models don't accept a temperature setting, so their output can vary between runs; run several times before claiming small differences.
 - **One prompt.** Results depend on the prompt ([`prompt.py`](src/jsonld_bench/prompt.py), versioned as `v1`),
   which explicitly tells models not to guess. That's the realistic best case.
 - **Heuristic matching.** The rules are tested ([`tests/`](tests)), but string matching has edge cases. Spot-check

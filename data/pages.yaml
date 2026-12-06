@@ -28,7 +28,6 @@ pages:
   - {id: ec-doitbest-lodge-deep, vertical: ecommerce, category: product, url: "https://doitbest.com/product/RP51ZE/lodge-12-in-deep-cast-iron-skillet-rp51ze"}
 
   # Added 2026-12-05 to replace pages that blocked downloads
-  - {id: ec-allbirds-au-tree-runners, vertical: ecommerce, category: product, url: "https://www.allbirds.com.au/products/mens-tree-runners"}
   - {id: ec-brooklinen-luxe-core, vertical: ecommerce, category: product, url: "https://brooklinen.com/collections/sheets/products/luxe-core-sheet-set"}
   - {id: ec-stanley-quencher-40, vertical: ecommerce, category: product, url: "https://www.stanley1913.com/products/adventure-quencher-travel-tumbler-40-oz"}
   - {id: ec-ridge-wallet-gunmetal, vertical: ecommerce, category: product, url: "https://ridge.com/collections/aluminum/products/aluminum-gunmetal"}
@@ -77,7 +76,8 @@ pages:
 # record. Large retailers mostly refuse scripted requests (403) or never answer (timeout),
 # which is itself a finding: these pages can only be benchmarked with a real browser.
 #   ec-yeti-rambler-20               403                          https://www.yeti.com/drinkware/tumblers/rambler-20oz.html
-#   ec-allbirds-au-tree-runner       404 (moved; replaced below)  https://allbirds.com.au/products/mens-tree-runner
+#   ec-allbirds-au-tree-runner       404                          https://allbirds.com.au/products/mens-tree-runner
+#   ec-allbirds-au-tree-runners      404                          https://www.allbirds.com.au/products/mens-tree-runners
 #   ec-finnish-stagg-pro             403                          https://www.finnishdesignshop.com/en-us/product/stagg-ekg-pro-electric-kettle-matte-white
 #   ec-sportinglife-tree-runner      403                          https://www.sportinglife.ca/en-CA/shoes/men/casual-sneakers/mens-tree-runner-shoe-25886482.html
 #   ec-rei-yeti-rambler              timeout                      https://www.rei.com/product/127086

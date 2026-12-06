@@ -63,6 +63,8 @@ def cmd_run(args: argparse.Namespace) -> int:
             base_dir=models_path.parent.parent,
         )
         print(f"{spec['name']:<28} new={counts['ok']} cached={counts['cached']} errors={counts['error']}")
+        if counts["first_error"]:
+            print(f"  first error: {counts['first_error'][:300]}", file=sys.stderr)
     return 0
 
 

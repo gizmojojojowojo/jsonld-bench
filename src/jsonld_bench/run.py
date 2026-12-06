@@ -40,13 +40,13 @@ def run_model(
     offline: bool = False,
     workers: int = 4,
     base_dir: Path | None = None,
-) -> dict[str, int]:
+) -> dict:
     inner = make_provider(spec, base_dir=base_dir)
     model_key = f"{spec['provider']}:{spec.get('model', spec['name'])}:{PROMPT_VERSION}"
     provider = CachedProvider(inner, cache_dir, offline=offline, model_key=model_key)
     out_dir = runs_dir / spec["name"]
     out_dir.mkdir(parents=True, exist_ok=True)
-    counts = {"ok": 0, "cached": 0, "error": 0}
+    counts: dict = {"ok": 0, "cached": 0, "error": 0, "first_error": None}
 
     def one(doc: dict) -> dict:
         record = {"model": spec["name"], "page_id": doc["id"], "prompt_version": PROMPT_VERSION}
@@ -76,6 +76,7 @@ def run_model(
             )
             if record["error"]:
                 counts["error"] += 1
+                counts["first_error"] = counts["first_error"] or record["error"]
             elif record.get("cached"):
                 counts["cached"] += 1
             else:
