@@ -52,6 +52,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     if not docs:
         print(f"no page documents in {args.pages_dir}; run `jsonld-bench fetch` first", file=sys.stderr)
         return 1
+    failed: list[str] = []
     for spec in models:
         counts = run_model(
             spec,
@@ -65,6 +66,12 @@ def cmd_run(args: argparse.Namespace) -> int:
         print(f"{spec['name']:<28} new={counts['ok']} cached={counts['cached']} errors={counts['error']}")
         if counts["first_error"]:
             print(f"  first error: {counts['first_error'][:300]}", file=sys.stderr)
+        if counts["error"] and not counts["ok"] and not counts["cached"]:
+            failed.append(spec["name"])
+    if failed:
+        # Exit non-zero so CI shows a red failure instead of a misleading green check.
+        print(f"every call failed for: {', '.join(failed)}", file=sys.stderr)
+        return 1
     return 0
 
 

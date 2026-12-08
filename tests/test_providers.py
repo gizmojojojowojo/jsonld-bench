@@ -106,3 +106,15 @@ def test_other_400s_are_not_retried(monkeypatch):
     with pytest.raises(ProviderError, match="credit balance"):
         AnthropicProvider("h", "m", temperature=0).complete("s", "u", page_id="p")
     assert len(calls) == 1
+
+
+@pytest.mark.parametrize("raw", ["k\n", "  k  ", '"k"', "ANTHROPIC_API_KEY=k", "ANTHROPIC_API_KEY='k'\n"])
+def test_api_key_copy_paste_damage_is_cleaned(monkeypatch, raw):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", raw)
+    assert providers._api_key("ANTHROPIC_API_KEY") == "k"
+
+
+def test_blank_key_counts_as_missing(monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", " \n")
+    with pytest.raises(ProviderError, match="not set"):
+        providers._api_key("ANTHROPIC_API_KEY")

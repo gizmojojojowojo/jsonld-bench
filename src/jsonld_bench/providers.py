@@ -76,7 +76,10 @@ def _post_dropping_unsupported_temperature(provider, url: str, headers: dict, bo
 def _api_key(env_name: str | None) -> str | None:
     if not env_name:
         return None
-    key = os.environ.get(env_name)
+    # Forgive common copy-paste damage: surrounding whitespace or line breaks, quotes,
+    # or the whole "NAME=value" line pasted where only the value belongs.
+    key = (os.environ.get(env_name) or "").strip()
+    key = key.removeprefix(f"{env_name}=").strip().strip("\"'").strip()
     if not key:
         raise ProviderError(f"environment variable {env_name} is not set")
     return key
