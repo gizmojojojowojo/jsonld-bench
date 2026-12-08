@@ -20,7 +20,7 @@ from .extract import extract, model_input
 from .fetching import safe_fetch
 from .parse import parse_reply
 
-MAX_HTML_CHARS = 3_000_000
+MAX_HTML_CHARS = 10_000_000
 MAX_JSONLD_CHARS = 200_000
 PLACEHOLDER_URL = "https://page.invalid/"
 CATEGORIES = {"product", "local_business"}
@@ -62,7 +62,7 @@ def check_markup(
     if not html and not url:
         raise CheckError("Give a page URL or paste the page's HTML.")
     if html and len(html) > MAX_HTML_CHARS:
-        raise CheckError("That HTML is larger than 3 MB, which is too big to check here.")
+        raise CheckError("That HTML is larger than 10 MB, which is too big to check here.")
     if html is None:
         html, url = safe_fetch(url or "")
     page_url = (url or "").strip() or PLACEHOLDER_URL

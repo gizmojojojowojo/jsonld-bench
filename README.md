@@ -35,7 +35,7 @@ The same checks run as a hosted tool: **[Schema Proof](https://schema-proof.onre
 - **For scripts:** `POST /api/check` with `{"url"?, "html"?, "jsonld"?, "category"?}`.
 
 The server only fetches public pages. Each redirect hop is checked against private and cloud-internal
-addresses, downloads are capped at 3 MB and 15 seconds, and requests are rate-limited. Run it yourself with
+addresses, downloads are capped at 10 MB and 15 seconds, and requests are rate-limited. Run it yourself with
 `make serve`, or deploy it with the included [`render.yaml`](render.yaml).
 
 ## The benchmark

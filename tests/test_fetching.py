@@ -83,7 +83,7 @@ def test_follows_redirect_and_returns_final_url(monkeypatch):
         (FakeResponse(403), "refused the request"),
         (FakeResponse(404), "HTTP 404"),
         (FakeResponse(200, {"content-type": "application/pdf"}), "not a web page"),
-        (FakeResponse(200, {"content-type": "text/html"}, b"x" * (fetching.MAX_BYTES + 1)), "larger than 3 MB"),
+        (FakeResponse(200, {"content-type": "text/html"}, b"x" * (fetching.MAX_BYTES + 1)), "larger than 10 MB"),
     ],
 )
 def test_bad_responses(monkeypatch, response, message):

@@ -16,7 +16,7 @@ import requests
 
 from .dataset import USER_AGENT
 
-MAX_BYTES = 3_000_000
+MAX_BYTES = 10_000_000  # big stores embed megabytes of scripts and data
 TIMEOUT_S = 15
 MAX_REDIRECTS = 5
 ALLOWED_PORTS = {None, 80, 443}
@@ -89,7 +89,7 @@ def safe_fetch(url: str) -> tuple[str, str]:
             size += len(chunk)
             if size > MAX_BYTES:
                 response.close()
-                raise FetchError("That page is larger than 3 MB, which is too big to check here.")
+                raise FetchError("That page is larger than 10 MB, which is too big to check here.")
             chunks.append(chunk)
         encoding = response.encoding or response.apparent_encoding or "utf-8"
         return b"".join(chunks).decode(encoding, errors="replace"), url
