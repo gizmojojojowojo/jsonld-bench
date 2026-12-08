@@ -49,8 +49,8 @@ def iter_leaves(data: Any, path: str = "", key: str = "", parent_types: list[str
     if isinstance(data, dict):
         types = node_types(data) or parent_types
         for k, v in data.items():
-            if k.startswith("@"):
-                continue
+            if k.startswith("@") and k != "@graph":  # @type, @id, @context are structure, but
+                continue  # @graph holds the entities themselves
             yield from iter_leaves(v, f"{path}.{k}" if path else k, k, types)
     elif isinstance(data, list):
         for i, item in enumerate(data):

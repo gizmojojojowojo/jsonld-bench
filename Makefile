@@ -1,7 +1,7 @@
-.PHONY: install test lint demo fetch bench report
+.PHONY: install test lint demo fetch bench report serve mcp
 
 install:
-	pip install -e ".[dev]"
+	pip install -e ".[dev,web]"
 
 test:
 	pytest -q
@@ -27,3 +27,11 @@ bench: fetch
 
 report:
 	jsonld-bench report
+
+# Schema Proof locally: the page, JSON API and MCP endpoint on http://localhost:8000
+serve:
+	uvicorn jsonld_bench.web.app:app --reload --port 8000
+
+# The MCP server over stdio, as an MCP client would launch it
+mcp:
+	jsonld-bench-mcp

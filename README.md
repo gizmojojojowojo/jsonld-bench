@@ -17,6 +17,26 @@ value in the markup they return **with code, not another LLM**:
 The headline result looks like: *"Model X invented at least one value on N% of pages; most of them were
 coordinates and review counts."*
 
+## Schema Proof: check any page's markup
+
+The same checks run as a hosted tool, **Schema Proof**: <!-- LIVE_URL -->
+
+- **For people:** paste a URL to audit the JSON-LD a page already publishes, or paste markup from an AI tool
+  or plugin to check it before it ships. Every value is shown marked up: found on the page, inferred, or not
+  on the page.
+- **For AI agents:** the same server speaks [MCP](https://modelcontextprotocol.io) at `/mcp`, with two
+  read-only tools: `check_jsonld` (markup + page) and `audit_page` (a URL). In Claude, add the `/mcp` URL under
+  Settings → Connectors → Add custom connector. To run it locally over stdio, use
+  `pip install "jsonld-bench[mcp] @ git+https://github.com/gizmojojojowojo/jsonld-bench"` and launch the
+  command `jsonld-bench-mcp`.
+- **For scripts:** `POST /api/check` with `{"url"?, "html"?, "jsonld"?, "category"?}`.
+
+The server only fetches public pages. Each redirect hop is checked against private and cloud-internal
+addresses, downloads are capped at 3 MB and 15 seconds, and requests are rate-limited. Run it yourself with
+`make serve`, or deploy it with the included [`render.yaml`](render.yaml).
+
+## The benchmark
+
 ```mermaid
 flowchart LR
     A[pages.yaml<br/>43 URLs] -->|fetch| B[extract<br/>visible text, images<br/>site's own JSON-LD set aside]
@@ -182,6 +202,11 @@ src/jsonld_bench/
   scoring.py          one reply -> one scored row
   run.py, report.py   orchestration and the markdown/JSON report
   cli.py              jsonld-bench fetch | run | report
+  checker.py          one markup + one page -> full report (shared by web and MCP)
+  fetching.py         public-page fetching with SSRF protection
+  mcp_server.py       MCP tools: check_jsonld, audit_page (stdio: jsonld-bench-mcp)
+  web/app.py          Schema Proof: page, /api/check, /mcp on one Starlette app
+  web/static/         the single-page UI and its example
 ```
 
 ## Roadmap
