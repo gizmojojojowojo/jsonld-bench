@@ -1,0 +1,13 @@
+# Render blueprint for Schema Proof (the web page, JSON API and MCP endpoint).
+services:
+  - type: web
+    name: schema-proof
+    runtime: python
+    plan: free
+    buildCommand: pip install ".[web]"
+    startCommand: uvicorn jsonld_bench.web.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"

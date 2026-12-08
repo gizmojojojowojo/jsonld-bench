@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schema Proof: check JSON-LD against the page it describes</title>
+<meta name="description" content="Paste a URL to check whether every value in a page's schema.org markup is actually on the page. Free, open source, and available to AI agents over MCP.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%231D2433%27/%3E%3Cpath d=%27M7 22c3-3 6 3 9 0s6 3 9 0%27 stroke=%27%23F26B5B%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F7F8FA;
+    --surface: #FFFFFF;
+    --ink: #1D2433;
+    --ink-soft: #4A5568;
+    --rule: #D5DBE3;
+    --ok: #1F7A4D;
+    --ok-bg: #E3F2E9;
+    --warn: #8A6100;
+    --warn-bg: #FFF3D1;
+    --bad: #B42318;
+    --bad-bg: #FDE7E4;
+    --focus: #2B59C3;
+    --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 17px/1.55 var(--sans);
+  }
+  a { color: var(--focus); text-underline-offset: 2px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Masthead */
+  .masthead { padding: 28px 0 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; }
+  .wordmark { font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+  .wordmark span { color: var(--bad); }
+  .masthead nav { display: flex; gap: 20px; }
+  .masthead nav a { color: var(--ink-soft); font-size: 0.94rem; white-space: nowrap; }
+  @media (max-width: 520px) { .masthead nav { gap: 14px; } .masthead nav a { font-size: 0.88rem; } .intro { padding-top: 36px; } }
+
+  /* Intro + form */
+  .intro { padding: 56px 0 8px; max-width: 760px; }
+  h1 {
+    font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+    line-height: 1.07;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    margin: 0 0 18px;
+  }
+  .lede { font-size: 1.12rem; color: var(--ink-soft); margin: 0; max-width: 64ch; }
+
+  form { margin: 36px 0 0; }
+  .url-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .url-row input {
+    flex: 1 1 420px;
+    min-width: 0;
+    font: 400 1.08rem var(--sans);
+    padding: 15px 16px;
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  button {
+    font: 500 1rem var(--sans);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .primary { background: var(--ink); color: #fff; border: 1.5px solid var(--ink); padding: 15px 24px; }
+  .primary:hover { background: #2C3650; }
+  .primary[disabled] { opacity: 0.6; cursor: progress; }
+  .quiet { background: none; border: none; color: var(--focus); padding: 0; text-decoration: underline; text-underline-offset: 2px; font-size: 0.97rem; }
+
+  .form-extras { margin-top: 14px; display: flex; gap: 22px; flex-wrap: wrap; align-items: baseline; color: var(--ink-soft); font-size: 0.97rem; }
+  details.more { margin-top: 18px; }
+  details.more summary { cursor: pointer; color: var(--ink); font-weight: 500; }
+  .fields { display: grid; gap: 18px; grid-template-columns: 1fr; margin-top: 16px; }
+  .fields label { display: block; font-weight: 500; margin-bottom: 4px; }
+  .fields .hint { display: block; color: var(--ink-soft); font-size: 0.9rem; font-weight: 400; margin-bottom: 8px; }
+  textarea, select {
+    width: 100%;
+    font: 400 0.86rem/1.5 var(--mono);
+    padding: 12px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    resize: vertical;
+  }
+  select { font-family: var(--sans); font-size: 1rem; width: auto; min-width: 240px; }
+  @media (min-width: 880px) { .fields { grid-template-columns: 1fr 1fr; } .fields .span { grid-column: 1 / -1; } }
+
+  /* Status line */
+  .status { min-height: 1.6em; margin: 22px 0 0; color: var(--ink-soft); }
+  .error { color: var(--bad); background: var(--bad-bg); border-left: 4px solid var(--bad); padding: 12px 16px; border-radius: 0 6px 6px 0; max-width: 760px; }
+
+  /* Results */
+  .results { margin: 40px 0 0; padding: 40px 0 0; border-top: 1px solid var(--rule); }
+  .results[hidden] { display: none; }
+  .verdict { font-size: clamp(1.5rem, 2.8vw, 2.05rem); line-height: 1.2; letter-spacing: -0.015em; font-weight: 700; margin: 0 0 10px; max-width: 30ch; }
+  .meta { color: var(--ink-soft); margin: 0 0 6px; overflow-wrap: anywhere; }
+  .warning { background: var(--warn-bg); color: #5C4100; padding: 10px 14px; border-radius: 6px; margin: 16px 0 0; max-width: 760px; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 0.95rem; }
+  .legend li { display: flex; align-items: center; gap: 8px; }
+  .legend b { font-variant-numeric: tabular-nums; }
+  .swatch { display: inline-block; width: 26px; height: 0; border-bottom-width: 3px; border-bottom-color: currentColor; }
+  .swatch.ok { color: var(--ok); border-bottom-style: solid; }
+  .swatch.inferred { color: var(--warn); border-bottom-style: dotted; }
+  .swatch.missing { color: var(--bad); border-bottom-style: solid; height: 3px; background: repeating-linear-gradient(135deg, var(--bad) 0 3px, transparent 3px 6px); border: none; }
+  .swatch.plain { color: var(--ink-soft); border-bottom-style: solid; opacity: 0.35; }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 28px; margin: 28px 0 0; }
+  @media (min-width: 960px) { .grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; } }
+
+  /* The proof: annotated markup */
+  .proof {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .proof h2, .fix h2 { font-size: 1.02rem; font-weight: 700; margin: 0; }
+  .proof h2 { padding: 14px 18px; border-bottom: 1px solid var(--rule); }
+  .code { font: 400 0.84rem/1.75 var(--mono); overflow-x: auto; padding: 12px 0 16px; counter-reset: line; }
+  .line { display: grid; grid-template-columns: 44px 22px 1fr; white-space: pre; }
+  .line::before { counter-increment: line; content: counter(line); text-align: right; color: #A0AAB8; padding-right: 0; user-select: none; }
+  .mark { text-align: center; user-select: none; color: var(--bad); font-weight: 500; }
+  .line.flagged { background: linear-gradient(90deg, var(--bad-bg) 0 66px, transparent 66px); }
+  .k { color: #3B4A6B; }
+  .p { color: #8A94A6; }
+  .v { border-radius: 3px; padding: 1px 2px; text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: help; }
+  .v.ok { text-decoration-line: underline; text-decoration-color: var(--ok); }
+  .v.inferred { text-decoration-line: underline; text-decoration-style: dotted; text-decoration-color: var(--warn); }
+  .v.missing { background: var(--bad-bg); color: var(--bad); text-decoration-line: underline; text-decoration-style: wavy; text-decoration-color: var(--bad); }
+  .v.plain { color: #5B6578; }
+  .v.pulse { outline: 2px solid var(--bad); outline-offset: 2px; }
+
+  /* What to fix */
+  .fix h2 { margin-bottom: 6px; }
+  .fix section { padding: 0 0 22px; }
+  .fix section + section { border-top: 1px solid var(--rule); padding-top: 18px; }
+  .fix h3 { font-size: 0.98rem; margin: 0 0 4px; font-weight: 700; }
+  .fix .why { color: var(--ink-soft); font-size: 0.92rem; margin: 0 0 10px; }
+  .fix ul { list-style: none; margin: 0; padding: 0; }
+  .fix li { padding: 8px 0; border-bottom: 1px dashed var(--rule); overflow-wrap: anywhere; }
+  .fix li:last-child { border-bottom: none; }
+  .fix code { font: 400 0.82rem var(--mono); background: #EEF1F5; padding: 1px 5px; border-radius: 3px; }
+  .fix .val { font-family: var(--mono); font-size: 0.85rem; color: var(--bad); }
+  .fix .note { display: block; color: var(--ink-soft); font-size: 0.88rem; }
+  .jump { background: none; border: none; padding: 0; text-align: left; color: inherit; font: inherit; cursor: pointer; width: 100%; }
+  .jump:hover .val { text-decoration: underline; }
+  .clean { background: var(--ok-bg); color: #14533A; padding: 14px 16px; border-radius: 6px; }
+
+  /* Agents + footer */
+  .agents { margin: 72px 0 0; padding: 36px 0 0; border-top: 1px solid var(--rule); display: grid; gap: 28px; }
+  @media (min-width: 880px) { .agents { grid-template-columns: 1fr 1fr; } }
+  .agents h2 { font-size: 1.3rem; letter-spacing: -0.01em; margin: 0 0 8px; }
+  .agents p { margin: 0 0 12px; color: var(--ink-soft); max-width: 60ch; }
+  .agents ol { margin: 0; padding-left: 1.2em; color: var(--ink-soft); }
+  .agents li { margin: 4px 0; }
+  .endpoint { display: flex; gap: 8px; align-items: center; margin: 4px 0 14px; flex-wrap: wrap; }
+  .endpoint code { font: 500 0.92rem var(--mono); background: var(--surface); border: 1px solid var(--rule); padding: 8px 12px; border-radius: 6px; overflow-wrap: anywhere; }
+  .agents .local { margin-top: 12px; overflow-wrap: anywhere; }
+  .agents code { font: 400 0.82rem var(--mono); }
+  .copy { background: var(--surface); border: 1px solid var(--rule); padding: 8px 12px; color: var(--ink); font-size: 0.9rem; }
+  footer { margin: 56px 0 0; padding: 22px 0 40px; border-top: 1px solid var(--rule); color: var(--ink-soft); font-size: 0.92rem; }
+  footer p { margin: 0 0 6px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .results.reveal .v.missing { animation: ink 0.5s ease-out both; animation-delay: calc(var(--i, 0) * 70ms + 150ms); }
+    @keyframes ink { from { background: transparent; text-decoration-color: transparent; } to { background: var(--bad-bg); text-decoration-color: var(--bad); } }
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <a class="wordmark" href="/">Schema Proof<span>.</span></a>
+    <nav><a href="#agents">Use from an AI agent</a><a href="https://github.com/gizmojojojowojo/jsonld-bench">Source</a></nav>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>Is your structured data actually on the page?</h1>
+      <p class="lede">Enter a URL to check the JSON-LD it publishes, or add markup from an AI tool or plugin to check it before it ships. Every price, phone number, address and rating is traced back to the page's visible text.</p>
+    </div>
+
+    <form id="form" novalidate>
+      <div class="url-row">
+        <label class="sr-only" for="url">Page URL</label>
+        <input id="url" name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://example.com/products/blue-kettle">
+        <button class="primary" id="go" type="submit">Check markup</button>
+      </div>
+      <div class="form-extras">
+        <span>No URL handy? <button class="quiet" type="button" id="example">Try an example</button> with a fictional HVAC page.</span>
+      </div>
+      <details class="more" id="more">
+        <summary>Paste HTML or your own JSON-LD</summary>
+        <div class="fields">
+          <div>
+            <label for="jsonld">JSON-LD to check</label>
+            <span class="hint">Leave empty to check the page's own markup.</span>
+            <textarea id="jsonld" rows="10" spellcheck="false" placeholder='{"@context": "https://schema.org", "@type": "Product", ...}'></textarea>
+          </div>
+          <div>
+            <label for="html">Page HTML</label>
+            <span class="hint">Use when a site blocks automated checks: View Source in your browser, select all, copy.</span>
+            <textarea id="html" rows="10" spellcheck="false" placeholder="<!DOCTYPE html>..."></textarea>
+          </div>
+          <div class="span">
+            <label for="category">Page type</label>
+            <select id="category">
+              <option value="">Detect from the markup</option>
+              <option value="product">Product page</option>
+              <option value="local_business">Local business page</option>
+            </select>
+          </div>
+        </div>
+      </details>
+    </form>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+
+    <section class="results" id="results" hidden aria-labelledby="verdict">
+      <h2 class="verdict" id="verdict" tabindex="-1"></h2>
+      <p class="meta" id="meta"></p>
+      <p class="warning" id="warning" hidden></p>
+      <ul class="legend" id="legend" aria-label="Key"></ul>
+      <div class="grid">
+        <div class="proof">
+          <h2>Markup</h2>
+          <div class="code" id="code"></div>
+        </div>
+        <div class="fix" id="fix"></div>
+      </div>
+    </section>
+
+    <section class="agents" id="agents" aria-label="Use from an AI agent">
+      <div>
+        <h2>Let your AI agent check its own markup</h2>
+        <p>The same checks are available over MCP, so Claude or another agent can verify JSON-LD before publishing it. It gets two tools: one checks markup against a page, the other audits a live page's own markup.</p>
+        <div class="endpoint"><code id="endpoint">/mcp</code><button class="copy" type="button" id="copy">Copy URL</button></div>
+      </div>
+      <div>
+        <h2>Add it to Claude</h2>
+        <ol>
+          <li>Open Settings, then Connectors.</li>
+          <li>Choose Add custom connector.</li>
+          <li>Paste the URL and save. No sign-in is needed.</li>
+        </ol>
+        <p class="local">To run it on your own machine instead, install it from GitHub with <code>pip install "jsonld-bench[mcp] @ git+https://github.com/gizmojojojowojo/jsonld-bench"</code> and add the command <code>jsonld-bench-mcp</code> to your MCP client.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Schema Proof comes from <a href="https://github.com/gizmojojojowojo/jsonld-bench">jsonld-bench</a>, an open-source benchmark of how often AI models invent values in schema.org markup.</p>
+    <p>Checks are automatic and text-based, so read flagged values before acting on them. Pages are fetched once and not stored.</p>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const form = $("form"), statusEl = $("status"), results = $("results");
+  const STATUS = { supported: "ok", inferred: "inferred", unsupported: "missing", exempt: "plain" };
+  const LABEL = { ok: "Found on the page", inferred: "Safely inferred", missing: "Not on the page", plain: "Structure, not checked" };
+
+  $("endpoint").textContent = location.origin + "/mcp";
+  $("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("endpoint").textContent); $("copy").textContent = "Copied"; }
+    catch { $("copy").textContent = "Select and copy"; }
+    setTimeout(() => ($("copy").textContent = "Copy URL"), 2000);
+  });
+
+  $("example").addEventListener("click", async () => {
+    const ex = await (await fetch("/api/example")).json();
+    $("url").value = ex.url;
+    $("html").value = ex.html;
+    $("jsonld").value = ex.jsonld;
+    $("more").open = true;
+    form.requestSubmit();
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const body = {
+      url: $("url").value.trim(),
+      html: $("html").value,
+      jsonld: $("jsonld").value,
+      category: $("category").value,
+    };
+    if (!body.url && !body.html.trim()) {
+      showError("Enter a page URL, or paste the page's HTML under “Paste HTML or your own JSON-LD”.");
+      $("url").focus();
+      return;
+    }
+    $("go").disabled = true;
+    statusEl.className = "status";
+    statusEl.textContent = body.html.trim() ? "Checking…" : "Fetching the page and checking…";
+    try {
+      const res = await fetch("/api/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const data = await res.json();
+      if (!res.ok) {
+        showError(data.error || "The check failed.");
+        if (data.fetch_failed) $("more").open = true;
+        return;
+      }
+      statusEl.textContent = "";
+      render(data);
+    } catch {
+      showError("Couldn't reach the checker. Check your connection and try again.");
+    } finally {
+      $("go").disabled = false;
+    }
+  });
+
+  function showError(msg) {
+    results.hidden = true;
+    statusEl.className = "status error";
+    statusEl.textContent = msg;
+  }
+
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function verdictText(s, mode) {
+    const n = s.values_checked;
+    if (!n) return "There are no values to check in this markup.";
+    if (s.unsupported === 0) return `All ${n} checked values are backed by the page.`;
+    if (s.unsupported === 1) return `1 of ${n} values isn’t on the page.`;
+    return `${s.unsupported} of ${n} values aren’t on the page.`;
+  }
+
+  function render(data) {
+    const s = data.summary, v = data.validity;
+    $("verdict").textContent = verdictText(s, data.mode);
+    const what = data.mode === "audit" ? "Checked the page’s own markup" : "Checked your markup against the page";
+    const type = v.main_type ? ` as ${v.main_type}` : "";
+    $("meta").textContent = `${what}${type}: ${data.page.title || data.page.url}`;
+    $("warning").hidden = !data.warning;
+    $("warning").textContent = data.warning || "";
+
+    const legend = $("legend");
+    legend.replaceChildren();
+    const counts = { ok: s.supported, inferred: s.inferred, missing: s.unsupported, plain: s.exempt };
+    for (const k of ["ok", "inferred", "missing", "plain"]) {
+      const li = el("li");
+      li.append(el("span", "swatch " + k), el("span", null, LABEL[k]));
+      if (k !== "plain") li.append(el("b", null, String(counts[k])));
+      legend.append(li);
+    }
+
+    const byPath = new Map(data.values.map((x) => [x.path, x]));
+    renderCode(data.markup, byPath);
+    renderFix(data, byPath);
+
+    results.hidden = false;
+    results.classList.remove("reveal");
+    void results.offsetWidth;
+    results.classList.add("reveal");
+    $("verdict").focus({ preventScroll: true });
+    results.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }
+
+  // Pretty-print the markup line by line, wrapping each leaf value in a span keyed by its path.
+  // Paths match the checker's: "offers.price", "image[0]", "@graph[1].telephone".
+  function renderCode(markup, byPath) {
+    const lines = [];
+    let current = [];
+    let flagged = false;
+    let missingIndex = 0;
+    const push = (node) => current.push(node);
+    const newline = () => { lines.push({ nodes: current, flagged }); current = []; flagged = false; };
+    const indent = (d) => push(document.createTextNode("  ".repeat(d)));
+
+    function leaf(value, path) {
+      const text = JSON.stringify(value);
+      const check = path !== null ? byPath.get(path) : undefined;
+      const cls = check ? STATUS[check.status] : "plain";
+      const span = el("span", "v " + cls, text);
+      if (check) {
+        span.title = LABEL[cls] + (check.note ? ` (${check.note})` : "");
+        span.dataset.path = path;
+        if (cls === "missing") { flagged = true; span.style.setProperty("--i", missingIndex++); }
+      }
+      push(span);
+    }
+
+    function walk(value, path, depth) {
+      if (Array.isArray(value)) {
+        if (!value.length) return push(el("span", "p", "[]"));
+        push(el("span", "p", "[")); newline();
+        value.forEach((item, i) => {
+          indent(depth + 1);
+          walk(item, path === null ? null : `${path}[${i}]`, depth + 1);
+          if (i < value.length - 1) push(el("span", "p", ","));
+          newline();
+        });
+        indent(depth); push(el("span", "p", "]"));
+      } else if (value && typeof value === "object") {
+        const keys = Object.keys(value);
+        if (!keys.length) return push(el("span", "p", "{}"));
+        push(el("span", "p", "{")); newline();
+        keys.forEach((key, i) => {
+          indent(depth + 1);
+          push(el("span", "k", JSON.stringify(key)));
+          push(el("span", "p", ": "));
+          let child = null;
+          if (path !== null) {
+            if (key === "@graph" || !key.startsWith("@")) child = path ? `${path}.${key}` : key;
+          }
+          walk(value[key], child, depth + 1);
+          if (i < keys.length - 1) push(el("span", "p", ","));
+          newline();
+        });
+        indent(depth); push(el("span", "p", "}"));
+      } else {
+        leaf(value, path);
+      }
+    }
+
+    walk(markup, "", 0);
+    newline();
+    const code = $("code");
+    code.replaceChildren();
+    for (const line of lines) {
+      const row = el("div", "line" + (line.flagged ? " flagged" : ""));
+      const mark = el("span", "mark", line.flagged ? "✕" : "");
+      mark.setAttribute("aria-hidden", "true");
+      const body = el("span");
+      body.append(...line.nodes);
+      row.append(mark, body);
+      code.append(row);
+    }
+  }
+
+  function section(title, why, items) {
+    const sec = el("section");
+    sec.append(el("h3", null, title));
+    if (why) sec.append(el("p", "why", why));
+    const ul = el("ul");
+    items.forEach((item) => ul.append(item));
+    sec.append(ul);
+    return sec;
+  }
+
+  function renderFix(data, byPath) {
+    const fix = $("fix");
+    fix.replaceChildren(el("h2", null, "What to fix"));
+    const v = data.validity;
+    let any = false;
+
+    const missing = data.values.filter((x) => x.status === "unsupported");
+    if (missing.length) {
+      any = true;
+      const why = data.mode === "audit"
+        ? "Search engines expect markup to describe what visitors can see. Remove these or show them on the page."
+        : "These look invented. Remove them, or check them against the page before publishing.";
+      fix.append(section("Not on the page", why, missing.map((x) => {
+        const li = el("li");
+        const btn = el("button", "jump");
+        btn.type = "button";
+        btn.append(el("code", null, x.path), document.createTextNode(" "), el("span", "val", JSON.stringify(x.value)), el("span", "note", x.note));
+        btn.addEventListener("click", () => {
+          const target = document.querySelector(`.v[data-path="${CSS.escape(x.path)}"]`);
+          if (!target) return;
+          target.scrollIntoView({ block: "center", behavior: "smooth" });
+          target.classList.add("pulse");
+          setTimeout(() => target.classList.remove("pulse"), 1600);
+        });
+        li.append(btn);
+        return li;
+      })));
+    }
+
+    const vocab = [
+      ...v.unknown_types.map((t) => [`@type: ${t}`, "Not a schema.org type"]),
+      ...v.unknown_properties.map((p) => [p, "Not a schema.org property"]),
+      ...v.misplaced_properties.map((p) => [p, "A real property, but not one this type can have"]),
+    ];
+    if (vocab.length) {
+      any = true;
+      fix.append(section("Not valid schema.org", "Search engines ignore anything outside the vocabulary.", vocab.map(([what, why]) => {
+        const li = el("li");
+        li.append(el("code", null, what), el("span", "note", why));
+        return li;
+      })));
+    }
+
+    if (v.category && v.required_missing.length) {
+      any = true;
+      const kind = v.category === "product" ? "product" : "local business";
+      fix.append(section("Missing fields Google asks for",
+        `Required for ${kind} rich results. Only add them if the page shows them.`,
+        v.required_missing.map((f) => { const li = el("li"); li.append(el("code", null, f)); return li; })));
+    }
+
+    const dis = (data.agreement && data.agreement.disagreements) || [];
+    if (dis.length) {
+      any = true;
+      fix.append(section("Differs from the site’s own markup", "The page already publishes markup that says something else.",
+        dis.map((d) => {
+          const li = el("li");
+          li.append(el("code", null, d.field), document.createTextNode(" "), el("span", "val", JSON.stringify(d.model)),
+            el("span", "note", `The site’s markup says ${JSON.stringify(d.site)}`));
+          return li;
+        })));
+    }
+
+    if (!any) fix.append(el("p", "clean", "Nothing to fix. Every checked value appears on the page and the vocabulary is valid."));
+  }
+})();
+</script>
+</body>
+</html>

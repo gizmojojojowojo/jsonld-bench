@@ -74,6 +74,16 @@ def _has_context(data: dict) -> bool:
     return "schema.org" in str(ctx or "")
 
 
+def detect_category(data: dict) -> str | None:
+    """'product' or 'local_business' from the markup's own types, else None."""
+    nodes = list(iter_nodes(data))
+    found = [(c, _main_node(nodes, c)) for c in CATEGORY_ROOTS]
+    found = [(c, n) for c, n in found if n is not None]
+    if not found:
+        return None
+    return min(found, key=lambda cn: (cn[1].path.count("."), cn[1].path.count("[")))[0]
+
+
 def _main_node(nodes: list[Node], category: str) -> Node | None:
     root = CATEGORY_ROOTS[category]
     matches = [n for n in nodes if any(vocab.is_a(t, root) for t in n.types)]
@@ -83,7 +93,8 @@ def _main_node(nodes: list[Node], category: str) -> Node | None:
     return min(matches, key=lambda n: (n.path.count("."), n.path.count("[")))
 
 
-def check_validity(data: dict, category: str) -> ValidityResult:
+def check_validity(data: dict, category: str | None) -> ValidityResult:
+    """``category=None`` checks the vocabulary only (no type match or required fields)."""
     nodes = list(iter_nodes(data))
     result = ValidityResult(has_context=_has_context(data), node_count=len(nodes))
 
@@ -99,6 +110,8 @@ def check_validity(data: dict, category: str) -> ValidityResult:
             elif allowed is not None and vocab.strip_prefix(key) not in allowed:
                 result.misplaced_properties.append(f"{'/'.join(known)}.{key}")
 
+    if category is None:
+        return result
     main = _main_node(nodes, category)
     if main is not None:
         result.category_match = True

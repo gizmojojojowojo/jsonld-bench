@@ -112,3 +112,18 @@ def test_structural_values_are_exempt():
         make_source("nothing"),
     )
     assert result.checked == 0 and result.count("exempt") == 2
+
+
+def test_values_inside_graph_are_checked():
+    data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebPage", "name": "Home"},
+            {"@type": "Plumber", "name": "Copperline", "telephone": "(303) 555-0199"},
+        ],
+    }
+    result = check_faithfulness(data, make_source("Copperline Plumbing. Call (303) 555-0142. Home"))
+    paths = {c.path: c.status for c in result.checks}
+    assert paths["@graph[1].telephone"] == "unsupported"
+    assert paths["@graph[1].name"] == "supported"
+    assert result.checked == 3
