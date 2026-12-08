@@ -33,7 +33,7 @@ from ..checker import CheckError, check_markup
 from ..fetching import FetchError
 from ..mcp_server import server as mcp_server
 
-MAX_BODY_BYTES = 4_000_000
+MAX_BODY_BYTES = 12_000_000  # room for 10 MB of pasted HTML plus markup
 RATE_LIMIT = int(os.environ.get("JSONLD_BENCH_RATE_LIMIT", "30"))  # checks per client per minute
 STATIC = resources.files("jsonld_bench.web").joinpath("static")
 
@@ -80,7 +80,7 @@ class LimitMiddleware:
             request = Request(scope)
             length = request.headers.get("content-length")
             if length and length.isdigit() and int(length) > MAX_BODY_BYTES:
-                await JSONResponse({"error": "That request is larger than 4 MB."}, status_code=413)(
+                await JSONResponse({"error": "That request is larger than 12 MB."}, status_code=413)(
                     scope, receive, send
                 )
                 return
@@ -143,6 +143,7 @@ def create_app() -> Starlette:
         stateless_http=True,
         json_response=True,
         transport_security=_transport_security(),
+        max_request_body_size=MAX_BODY_BYTES,
         host="0.0.0.0",
     )
 

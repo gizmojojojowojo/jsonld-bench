@@ -1,0 +1,26 @@
+# Checks the live Schema Proof site: page, API, safety guard, MCP tools and one real page.
+# Runs daily, on demand (Actions → Live smoke test → Run workflow), and after each push to
+# main, once Render has had time to redeploy.
+name: Live smoke test
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 14 * * *"   # 07:17 Mountain time
+  push:
+    branches: [main, live-url-and-smoke-test]
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Wait for Render to deploy the new commit
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: sleep 180
+      - run: python scripts/smoke_test.py https://schema-proof.onrender.com
