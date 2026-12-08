@@ -50,3 +50,27 @@ def test_cache_prevents_repeat_calls(tmp_path):
     first = provider.complete("s", "u", page_id="fx-ec-kettle")
     second = provider.complete("s", "u", page_id="fx-ec-kettle")
     assert CountingMock.calls == 1 and not first.cached and second.cached and first.text == second.text
+
+
+def test_run_exits_nonzero_when_every_call_fails(tmp_path):
+    pages, runs = tmp_path / "pages", tmp_path / "runs"
+    assert (
+        main(["fetch", "--manifest", str(FIXTURES / "fixtures.yaml"), "--pages-dir", str(pages), "--raw-dir", ""]) == 0
+    )
+    (tmp_path / "config").mkdir()
+    models = tmp_path / "config" / "models.yaml"
+    models.write_text("models:\n  - {name: broken, provider: mock, responses_dir: " + str(tmp_path / "none") + "}\n")
+    code = main(
+        [
+            "run",
+            "--models",
+            str(models),
+            "--pages-dir",
+            str(pages),
+            "--runs-dir",
+            str(runs),
+            "--cache-dir",
+            str(tmp_path / "cache"),
+        ]
+    )
+    assert code == 1
